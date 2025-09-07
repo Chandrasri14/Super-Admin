@@ -1,0 +1,214 @@
+
+.detailContainer {
+  padding: 20px 40px;
+  width: 500%;
+  box-sizing: border-box;
+  background-color: #eaf4ff;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.backBtn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.backBtn:hover {
+  background-color: #5a6268;
+}
+
+.content {
+  display: flex;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.leftPanel {
+  flex: 1;
+  min-width: 280px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-top: 5px solid #28a745;
+}
+
+.leftPanel h3 {
+  color: #28a745;
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.employeeInfo p {
+  margin: 10px 0;
+  font-size: 15px;
+  padding: 6px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.employeeInfo p:last-child {
+  border-bottom: none;
+}
+
+.employeeInfo strong {
+  display: inline-block;
+  min-width: 120px;
+  color: #0056b3;
+}
+
+.rightPanel {
+  flex: 2.5;
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-top: 5px solid #007bff;
+  display: flex;
+  flex-direction: column;
+}
+
+.rightPanel h3 {
+  color: #007bff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.filterBox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filterBox label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filterBox input,
+.filterBox select {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+.filterBox button {
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.filterBox button:hover {
+  background-color: #0056b3;
+}
+
+.attendanceTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.attendanceTable th {
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.attendanceTable td {
+  padding: 12px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.absentRow {
+  background-color: #fff5f5;
+  color: #dc3545;
+}
+
+.absentRow:hover {
+  background-color: #ffe3e3;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  font-size: 14px;
+  border: 1px solid #dee2e6;
+  background-color: #f8f9fa;
+  color: #007bff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination button:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  color: white;
+  cursor: not-allowed;
+}
+
+.activePage {
+  background-color: #007bff !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.noRecords {
+  text-align: center;
+  padding: 30px;
+  font-size: 16px;
+  color: #6c757d;
+}
+
+.clearBtn {
+  background-color: #007bff; /* Blue */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.clearBtn:hover {
+  background-color: #0056b3; /* Darker blue */
+}
+

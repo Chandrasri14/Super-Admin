@@ -1,0 +1,81 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import styles from "./AdminLogin.module.css"; 
+import axios from "axios";
+
+const SuperAdminLogin = () => {
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [error] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    try {
+      const res = await axios.post(
+        `http://localhost:8080/login/superadmin-login?userName=${userName}&password=${password}`
+      );
+
+      if (res.status === 200) {
+        sessionStorage.setItem("superAdminLoggedIn", "true"); 
+        navigate("/superadmin-dashboard", { replace: true });
+      } else {
+        alert("Invalid superadmin credentials");
+      }
+    } catch (err) {
+      alert("Something went wrong");
+    }
+  };
+
+  return (
+    <div className={styles.adminLoginWrapper}>
+      <button
+        className={styles.homeButton}
+        onClick={() => navigate("/")}
+      >
+        Home
+      </button>
+      <div className={styles.adminLoginCard}>
+        <h3 className={styles.adminLoginTitle}>Super Admin Login</h3>
+
+        <form onSubmit={handleLogin}>
+          <div className={styles.formGroup}>
+            <label htmlFor="userName">Username or Email</label>
+            <input
+              type="text"
+              id="userName"
+              placeholder="Enter username or email"
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              className={styles.inputField}
+              required
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={styles.inputField}
+              required
+            />
+          </div>
+
+          {error && <p className={styles.errorMsg}>{error}</p>}
+
+          <button type="submit" className={styles.loginBtn}>
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default SuperAdminLogin;
